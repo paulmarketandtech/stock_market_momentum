@@ -85,8 +85,8 @@ def download_all_ohlc(
             time.sleep(sleep_seconds)
             continue
 
-        if len(df) < (batch_size / 2):
-            return pd.DataFrame(), []
+        logger.info("+++++++++++++++ DF size %d", len(df))
+        logger.info("+++++++++++++++ batch_size %d", batch_size)
 
         if df.empty:
             missing.extend(batch)
